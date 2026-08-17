@@ -1,0 +1,640 @@
+{
+  "ticker": "MSFT",
+  "started_at": "2026-08-17T16:58:31.850797+00:00",
+  "finished_at": "2026-08-17T16:58:53.331303+00:00",
+  "duration_s": 21.481,
+  "terminated_because": "accepted",
+  "termination_detail": "Alpha Vantage's 495.40 matches Finnhub's previous_close exactly, so the 324.9 bps gap is its 68.98h-stale last-settled-day print, not a data error. Finnhub's 479.56 is 0.01h old and the only real-time quote; Yahoo failed permanently (429, not retryable) and no sources remain to query, so further calls cannot improve this.",
+  "answer": {
+    "ticker": "MSFT",
+    "price": 479.56,
+    "currency": null,
+    "currency_from_source": null,
+    "trusted_source": "finnhub",
+    "confidence": 0.88,
+    "caveats": [
+      "Single uncorroborated real-time source: Yahoo failed with a 429 rate limit and was not retryable.",
+      "Alpha Vantage diverged 324.9 bps but its price equals Finnhub's previous_close, consistent with its free tier reporting the last settled session (2026-08-14).",
+      "Finnhub omitted volume and currency (coverage 0.75)."
+    ],
+    "consensus_price": 487.48,
+    "consensus_basis": "median of 2 usable sources",
+    "corroborating_sources": 2,
+    "max_divergence_bps": 324.9,
+    "worst_band": "material"
+  },
+  "within_budget": true,
+  "budget_bound_run": false,
+  "binding_ceiling": null,
+  "headroom": {
+    "api_calls": {
+      "used": 3,
+      "limit": 8,
+      "remaining": 5,
+      "unit": "data-source calls"
+    },
+    "llm_tokens": {
+      "used": 13551,
+      "limit": 20000,
+      "remaining": 6449,
+      "unit": "tokens"
+    },
+    "cost_gbp": {
+      "used": 0.031397,
+      "limit": 0.15,
+      "remaining": 0.118603,
+      "unit": "GBP"
+    },
+    "wall_clock_s": {
+      "used": 21.43,
+      "limit": 60.0,
+      "remaining": 38.57,
+      "unit": "seconds"
+    }
+  },
+  "cost": {
+    "llm": {
+      "model": "claude-opus-5",
+      "calls": 4,
+      "tiers": {
+        "input_uncached": {
+          "tokens": 3795,
+          "usd_per_mtok": 5.0,
+          "usd": 0.018975,
+          "gbp": 0.013994
+        },
+        "cache_write": {
+          "tokens": 0,
+          "usd_per_mtok": 6.25,
+          "usd": 0.0,
+          "gbp": 0.0
+        },
+        "cache_read": {
+          "tokens": 8992,
+          "usd_per_mtok": 0.5,
+          "usd": 0.004496,
+          "gbp": 0.003316
+        },
+        "output": {
+          "tokens": 764,
+          "usd_per_mtok": 25.0,
+          "usd": 0.0191,
+          "gbp": 0.014086
+        }
+      },
+      "total_tokens": 13551,
+      "total_usd": 0.042571,
+      "total_gbp": 0.031397
+    },
+    "data_sources": {
+      "calls": 3,
+      "per_source_calls": {
+        "yahoo": 1,
+        "finnhub": 1,
+        "alpha_vantage": 1
+      },
+      "total_gbp": 0.0
+    },
+    "fx": {
+      "pair": "USD/GBP",
+      "rate": 0.73751,
+      "live": true,
+      "as_of": "2026-08-17",
+      "source": "frankfurter.dev (ECB reference rates)",
+      "calls": 1,
+      "note": null
+    },
+    "totals": {
+      "api_calls_all": 8,
+      "total_gbp": 0.031397
+    }
+  },
+  "decisions": [
+    {
+      "iteration": 1,
+      "action": "query_source",
+      "target": "yahoo",
+      "rationale": "No evidence yet; start with the highest-prior source (0.90) which also has the widest field coverage, with full budget (8 calls) intact.",
+      "confidence": 0.95,
+      "trusted_source": null,
+      "trusted_price": null,
+      "caveats": [],
+      "usage": {
+        "input_tokens": 474,
+        "output_tokens": 104,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2248
+      },
+      "cost_gbp": 0.00449439,
+      "model": "claude-opus-5",
+      "latency_s": 4.45,
+      "evidence_digest": {
+        "ticker": "MSFT",
+        "now_utc": "2026-08-17T16:58:31.921497+00:00",
+        "sources": [],
+        "discrepancies": [],
+        "consensus_price": null,
+        "consensus_basis": "no usable quotes",
+        "max_divergence_bps": 0.0,
+        "worst_band": "agree",
+        "usable_source_count": 0,
+        "sources_not_yet_queried": [
+          "yahoo",
+          "finnhub",
+          "alpha_vantage"
+        ],
+        "sources_retryable": [],
+        "thresholds": {
+          "agree_bps": 25.0,
+          "material_bps": 100.0,
+          "staleness_hours": 26.0
+        }
+      },
+      "budget_after": {
+        "data_source_calls_used": 0,
+        "data_source_calls_remaining": 8,
+        "llm_tokens_used": 2826,
+        "llm_tokens_remaining": 17174,
+        "spent_gbp": 0.004494,
+        "remaining_gbp": 0.145506,
+        "elapsed_s": 4.47,
+        "wall_clock_remaining_s": 55.53,
+        "iterations_used": 1,
+        "iterations_remaining": 11
+      },
+      "stop_reason": "end_turn",
+      "fallback_model_used": null
+    },
+    {
+      "iteration": 2,
+      "action": "query_source",
+      "target": "finnhub",
+      "rationale": "Yahoo returned 429 and is not listed retryable, so move to the next highest prior (0.85) for a real-time quote; 7 calls remain so corroboration is still affordable afterwards.",
+      "confidence": 0.9,
+      "trusted_source": null,
+      "trusted_price": null,
+      "caveats": [],
+      "usage": {
+        "input_tokens": 758,
+        "output_tokens": 122,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2248
+      },
+      "cost_gbp": 0.00587353,
+      "model": "claude-opus-5",
+      "latency_s": 4.674,
+      "evidence_digest": {
+        "ticker": "MSFT",
+        "now_utc": "2026-08-17T16:58:36.452954+00:00",
+        "sources": [
+          {
+            "source": "yahoo",
+            "status": "failed:rate_limited",
+            "price": null,
+            "as_of": null,
+            "age_hours": null,
+            "stale": false,
+            "coverage": 0.0,
+            "missing_fields": [],
+            "trust_prior": 0.9,
+            "attempts": 1,
+            "latency_s": 0.081,
+            "failure_detail": "429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v8/finance/chart/MSFT?range=1d&interval=1d"
+          }
+        ],
+        "discrepancies": [],
+        "consensus_price": null,
+        "consensus_basis": "no usable quotes",
+        "max_divergence_bps": 0.0,
+        "worst_band": "agree",
+        "usable_source_count": 0,
+        "sources_not_yet_queried": [
+          "finnhub",
+          "alpha_vantage"
+        ],
+        "sources_retryable": [],
+        "thresholds": {
+          "agree_bps": 25.0,
+          "material_bps": 100.0,
+          "staleness_hours": 26.0
+        }
+      },
+      "budget_after": {
+        "data_source_calls_used": 1,
+        "data_source_calls_remaining": 7,
+        "llm_tokens_used": 5954,
+        "llm_tokens_remaining": 14046,
+        "spent_gbp": 0.010368,
+        "remaining_gbp": 0.139632,
+        "elapsed_s": 9.23,
+        "wall_clock_remaining_s": 50.77,
+        "iterations_used": 2,
+        "iterations_remaining": 10
+      },
+      "stop_reason": "end_turn",
+      "fallback_model_used": null
+    },
+    {
+      "iteration": 3,
+      "action": "query_source",
+      "target": "alpha_vantage",
+      "rationale": "Only one usable source (Finnhub, 479.56, fresh) and Yahoo failed permanently on rate limiting; a single uncorroborated quote is what we must avoid, and with 6 calls and 50s left one corroborating call is affordable. Alpha Vantage's last-settled-day price can at least be checked against Finnhub's previous_close.",
+      "confidence": 0.85,
+      "trusted_source": null,
+      "trusted_price": null,
+      "caveats": [],
+      "usage": {
+        "input_tokens": 1037,
+        "output_tokens": 177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2248
+      },
+      "cost_gbp": 0.00791643,
+      "model": "claude-opus-5",
+      "latency_s": 5.133,
+      "evidence_digest": {
+        "ticker": "MSFT",
+        "now_utc": "2026-08-17T16:58:41.264038+00:00",
+        "sources": [
+          {
+            "source": "yahoo",
+            "status": "failed:rate_limited",
+            "price": null,
+            "as_of": null,
+            "age_hours": null,
+            "stale": false,
+            "coverage": 0.0,
+            "missing_fields": [],
+            "trust_prior": 0.9,
+            "attempts": 1,
+            "latency_s": 0.081,
+            "failure_detail": "429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v8/finance/chart/MSFT?range=1d&interval=1d"
+          },
+          {
+            "source": "finnhub",
+            "status": "usable",
+            "price": 479.56,
+            "as_of": "2026-08-17T16:58:24+00:00",
+            "age_hours": 0.0,
+            "stale": false,
+            "coverage": 0.75,
+            "missing_fields": [
+              "volume",
+              "currency"
+            ],
+            "trust_prior": 0.85,
+            "attempts": 1,
+            "latency_s": 0.137,
+            "failure_detail": null
+          }
+        ],
+        "discrepancies": [],
+        "consensus_price": 479.56,
+        "consensus_basis": "single usable source (no cross-reference possible)",
+        "max_divergence_bps": 0.0,
+        "worst_band": "agree",
+        "usable_source_count": 1,
+        "sources_not_yet_queried": [
+          "alpha_vantage"
+        ],
+        "sources_retryable": [],
+        "thresholds": {
+          "agree_bps": 25.0,
+          "material_bps": 100.0,
+          "staleness_hours": 26.0
+        }
+      },
+      "budget_after": {
+        "data_source_calls_used": 2,
+        "data_source_calls_remaining": 6,
+        "llm_tokens_used": 9416,
+        "llm_tokens_remaining": 10584,
+        "spent_gbp": 0.018284,
+        "remaining_gbp": 0.131716,
+        "elapsed_s": 14.5,
+        "wall_clock_remaining_s": 45.5,
+        "iterations_used": 3,
+        "iterations_remaining": 9
+      },
+      "stop_reason": "end_turn",
+      "fallback_model_used": null
+    },
+    {
+      "iteration": 4,
+      "action": "accept",
+      "target": null,
+      "rationale": "Alpha Vantage's 495.40 matches Finnhub's previous_close exactly, so the 324.9 bps gap is its 68.98h-stale last-settled-day print, not a data error. Finnhub's 479.56 is 0.01h old and the only real-time quote; Yahoo failed permanently (429, not retryable) and no sources remain to query, so further calls cannot improve this.",
+      "confidence": 0.88,
+      "trusted_source": "finnhub",
+      "trusted_price": 479.56,
+      "caveats": [
+        "Single uncorroborated real-time source: Yahoo failed with a 429 rate limit and was not retryable.",
+        "Alpha Vantage diverged 324.9 bps but its price equals Finnhub's previous_close, consistent with its free tier reporting the last settled session (2026-08-14).",
+        "Finnhub omitted volume and currency (coverage 0.75)."
+      ],
+      "usage": {
+        "input_tokens": 1526,
+        "output_tokens": 361,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2248
+      },
+      "cost_gbp": 0.01311219,
+      "model": "claude-opus-5",
+      "latency_s": 6.796,
+      "evidence_digest": {
+        "ticker": "MSFT",
+        "now_utc": "2026-08-17T16:58:46.534534+00:00",
+        "sources": [
+          {
+            "source": "yahoo",
+            "status": "failed:rate_limited",
+            "price": null,
+            "as_of": null,
+            "age_hours": null,
+            "stale": false,
+            "coverage": 0.0,
+            "missing_fields": [],
+            "trust_prior": 0.9,
+            "attempts": 1,
+            "latency_s": 0.081,
+            "failure_detail": "429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v8/finance/chart/MSFT?range=1d&interval=1d"
+          },
+          {
+            "source": "finnhub",
+            "status": "usable",
+            "price": 479.56,
+            "as_of": "2026-08-17T16:58:24+00:00",
+            "age_hours": 0.01,
+            "stale": false,
+            "coverage": 0.75,
+            "missing_fields": [
+              "volume",
+              "currency"
+            ],
+            "trust_prior": 0.85,
+            "attempts": 1,
+            "latency_s": 0.137,
+            "failure_detail": null
+          },
+          {
+            "source": "alpha_vantage",
+            "status": "usable",
+            "price": 495.4,
+            "as_of": "2026-08-14T20:00:00+00:00",
+            "age_hours": 68.98,
+            "stale": true,
+            "coverage": 0.88,
+            "missing_fields": [
+              "currency"
+            ],
+            "trust_prior": 0.7,
+            "attempts": 1,
+            "latency_s": 0.137,
+            "failure_detail": null
+          }
+        ],
+        "discrepancies": [
+          {
+            "field": "price",
+            "between": [
+              "alpha_vantage",
+              "finnhub"
+            ],
+            "values": [
+              495.4,
+              479.56
+            ],
+            "divergence_bps": 324.9,
+            "band": "material"
+          },
+          {
+            "field": "previous_close",
+            "between": [
+              "alpha_vantage",
+              "finnhub"
+            ],
+            "values": [
+              496.88,
+              495.4
+            ],
+            "divergence_bps": 29.8,
+            "band": "minor"
+          }
+        ],
+        "consensus_price": 487.48,
+        "consensus_basis": "median of 2 usable sources",
+        "max_divergence_bps": 324.9,
+        "worst_band": "material",
+        "usable_source_count": 2,
+        "sources_not_yet_queried": [],
+        "sources_retryable": [],
+        "thresholds": {
+          "agree_bps": 25.0,
+          "material_bps": 100.0,
+          "staleness_hours": 26.0
+        }
+      },
+      "budget_after": {
+        "data_source_calls_used": 3,
+        "data_source_calls_remaining": 5,
+        "llm_tokens_used": 13551,
+        "llm_tokens_remaining": 6449,
+        "spent_gbp": 0.031397,
+        "remaining_gbp": 0.118603,
+        "elapsed_s": 21.43,
+        "wall_clock_remaining_s": 38.57,
+        "iterations_used": 4,
+        "iterations_remaining": 8
+      },
+      "stop_reason": "end_turn",
+      "fallback_model_used": null
+    }
+  ],
+  "results": [
+    {
+      "source": "yahoo",
+      "ok": false,
+      "latency_s": 0.081,
+      "attempt": 1,
+      "quote": null,
+      "failure": "rate_limited",
+      "failure_detail": "429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v8/finance/chart/MSFT?range=1d&interval=1d",
+      "http_status": 429,
+      "cost_gbp": 0.0,
+      "trust_prior": 0.9,
+      "injected_faults": []
+    },
+    {
+      "source": "finnhub",
+      "ok": true,
+      "latency_s": 0.137,
+      "attempt": 1,
+      "quote": {
+        "ticker": "MSFT",
+        "price": 479.56,
+        "previous_close": 495.4,
+        "open": 491.225,
+        "day_high": 492.66,
+        "day_low": 479.32,
+        "volume": null,
+        "currency": null,
+        "as_of": "2026-08-17T16:58:24+00:00"
+      },
+      "failure": "none",
+      "failure_detail": null,
+      "http_status": 200,
+      "cost_gbp": 0.0,
+      "trust_prior": 0.85,
+      "injected_faults": []
+    },
+    {
+      "source": "alpha_vantage",
+      "ok": true,
+      "latency_s": 0.137,
+      "attempt": 1,
+      "quote": {
+        "ticker": "MSFT",
+        "price": 495.4,
+        "previous_close": 496.88,
+        "open": 496.355,
+        "day_high": 500.01,
+        "day_low": 493.92,
+        "volume": 16217647,
+        "currency": null,
+        "as_of": "2026-08-14T20:00:00+00:00"
+      },
+      "failure": "none",
+      "failure_detail": null,
+      "http_status": 200,
+      "cost_gbp": 0.0,
+      "trust_prior": 0.7,
+      "injected_faults": []
+    }
+  ],
+  "evidence": {
+    "ticker": "MSFT",
+    "now_utc": "2026-08-17T16:58:53.331139+00:00",
+    "sources": [
+      {
+        "source": "yahoo",
+        "status": "failed:rate_limited",
+        "price": null,
+        "as_of": null,
+        "age_hours": null,
+        "stale": false,
+        "coverage": 0.0,
+        "missing_fields": [],
+        "trust_prior": 0.9,
+        "attempts": 1,
+        "latency_s": 0.081,
+        "failure_detail": "429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v8/finance/chart/MSFT?range=1d&interval=1d"
+      },
+      {
+        "source": "finnhub",
+        "status": "usable",
+        "price": 479.56,
+        "as_of": "2026-08-17T16:58:24+00:00",
+        "age_hours": 0.01,
+        "stale": false,
+        "coverage": 0.75,
+        "missing_fields": [
+          "volume",
+          "currency"
+        ],
+        "trust_prior": 0.85,
+        "attempts": 1,
+        "latency_s": 0.137,
+        "failure_detail": null
+      },
+      {
+        "source": "alpha_vantage",
+        "status": "usable",
+        "price": 495.4,
+        "as_of": "2026-08-14T20:00:00+00:00",
+        "age_hours": 68.98,
+        "stale": true,
+        "coverage": 0.88,
+        "missing_fields": [
+          "currency"
+        ],
+        "trust_prior": 0.7,
+        "attempts": 1,
+        "latency_s": 0.137,
+        "failure_detail": null
+      }
+    ],
+    "discrepancies": [
+      {
+        "field": "price",
+        "between": [
+          "alpha_vantage",
+          "finnhub"
+        ],
+        "values": [
+          495.4,
+          479.56
+        ],
+        "divergence_bps": 324.9,
+        "band": "material"
+      },
+      {
+        "field": "previous_close",
+        "between": [
+          "alpha_vantage",
+          "finnhub"
+        ],
+        "values": [
+          496.88,
+          495.4
+        ],
+        "divergence_bps": 29.8,
+        "band": "minor"
+      }
+    ],
+    "consensus_price": 487.48,
+    "consensus_basis": "median of 2 usable sources",
+    "max_divergence_bps": 324.9,
+    "worst_band": "material",
+    "usable_source_count": 2,
+    "sources_not_yet_queried": [],
+    "sources_retryable": [],
+    "thresholds": {
+      "agree_bps": 25.0,
+      "material_bps": 100.0,
+      "staleness_hours": 26.0
+    }
+  },
+  "skipped_sources": [],
+  "notes": [],
+  "config_summary": {
+    "model": "claude-opus-5",
+    "effort": "low",
+    "sources_requested": [
+      "yahoo",
+      "finnhub",
+      "alpha_vantage"
+    ],
+    "pricing_profile": "free",
+    "offline": false,
+    "scenario": null,
+    "budget": {
+      "max_api_calls": 8,
+      "max_llm_tokens": 20000,
+      "max_cost_gbp": 0.15,
+      "max_wall_clock_s": 60.0,
+      "max_iterations": 12
+    },
+    "thresholds": {
+      "agree_bps": 25.0,
+      "material_bps": 100.0,
+      "staleness_hours": 26.0,
+      "max_retries_per_source": 1
+    },
+    "injected_faults": {
+      "latency": {},
+      "missing_field": {},
+      "price_skew": {},
+      "rate_limit": []
+    }
+  }
+}

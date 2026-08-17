@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "market-data-agent"
+version = "1.0.0"
+description = "Budget-aware agent that sources and validates equity market data"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.70.0",
+    "requests>=2.32.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+yfinance = ["yfinance>=0.2.40"]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["market_data_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# `live` tests hit real providers and cost real money, so they are opt-in via
+# --run-live (see tests/conftest.py). A bare `pytest` never touches the network.
+markers = [
+    "live: hits real providers and the Claude API; requires API keys and --run-live",
+]
+filterwarnings = ["error::DeprecationWarning:market_data_agent.*"]

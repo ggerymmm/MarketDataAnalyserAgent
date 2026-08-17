@@ -1,0 +1,4 @@
+anthropic>=0.70.0
+requests>=2.32.0
+rich>=13.7.0
+pytest>=8.0.0

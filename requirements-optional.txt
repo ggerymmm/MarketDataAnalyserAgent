@@ -1,0 +1,3 @@
+# Optional: enables `--source yfinance` as an alternative Yahoo adapter.
+# Pulls in pandas/numpy, which is why it is not in the core requirements.
+yfinance>=0.2.40
